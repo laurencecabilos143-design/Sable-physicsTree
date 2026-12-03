@@ -1,0 +1,23 @@
+name: Build mod
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: unzip -q -o ./*.zip
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v3
+        with:
+          gradle-version: 8.1.1
+      - run: gradle build --no-daemon
+        working-directory: sabletree-forge-1.20.1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sabletree-jar
+          path: sabletree-forge-1.20.1/build/libs/*.jar
